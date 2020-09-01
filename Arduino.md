@@ -8,18 +8,18 @@ xArm and LeArm servo controller library for Arduino.
 * [Setup](#setup)
 * [xArmServo struct Object](<#xarmservo-struct-object>)
 * [Commands](#commands)
-  * [SetPosition](#setposition) `xArm/LeArm`
-  * [GetPosition](#getposition) `xArm/LeArm`
-  * [ServoOff](#servooff) `xArm`
+  * [setPosition](#setposition) `xArm/LeArm`
+  * [getPosition](#getposition) `xArm/LeArm`
+  * [servoOff](#servooff) `xArm`
   * [actionRun](#actionrun) `xArm/LeArm`
   * [actionStop](actionstop) `xArm/LeArm`
   * [actionSpeed](actionspeed) `xArm/LeArm`
-  * [GetBatteryVoltage](#getbatteryvoltage) `xArm/LeArm`
+  * [getBatteryVoltage](#getbatteryvoltage) `xArm/LeArm`
 
 ## Installation
 
 1. Download or clone the [xArmServoController project on GitHub](https://github.com/ccourson/xArmServoController).
-1. Copy the _xArmServoController libraries_ folder from this project into the _Arduino libraries_ folder. This is usually located at C:\ProgramFiles(86\Arduino\libraries.
+1. Copy the xArmServoController _src_ folder from the project into your Arduino project or the _Arduino libraries_ folder. For Windows, this is usually located at `C:\Users\{your-username}\Documents\Arduino\libraries`.
 1. Open an Arduino example sketch with [Arduino IDE](https://www.arduino.cc/).
 
 ---
@@ -27,18 +27,23 @@ xArm and LeArm servo controller library for Arduino.
 
 ### Initialization
 
-The _xArmServoController object_ requires one parameter, the hardware or software serial port to which the xArm is connected. The baud rate must be set to 9600.
+```cpp
+xArmServoController(xArmMode mode, Stream &serial_port);
+```
+
+The _xArmServoController object_ requires two parameters. The first parameter, `mode` defines the type of arm the object instance will interface with. For xArm use `xArmMode::xArm`. For LeArm use `xArmMode::LeArm`. The second parameter is the `serial_port` definition and may be HardwareSerial or SoftwareSerial. The baud rate must be set to 9600.
+
 
 For hardware serial definitions, refer to [Arduino Serial Communication](https://www.arduino.cc/reference/en/language/functions/communication/serial/).
 
 For software serial configuration, refer to [Arduino SoftwareSerial Library](https://www.arduino.cc/en/Reference/SoftwareSerial).
 
 Example HardwareSerial initialization code:
-```arduino
+```cpp
 #include <xArmServoController.h>
 
 // define servo controller
-xArmServoController xarm = xArmServoController(Serial1);
+xArmServoController xarm = xArmServoController(xArmMode::xArm, Serial1);
 
 void setup() {
   // initialize serial port
@@ -52,7 +57,7 @@ void loop() {
 ```
 
 Example SoftwareSerial initialization code:
-```arduino
+```cpp
 #include <SoftwareSerial.h>
 #include <xArmServoController.h>
 
@@ -60,7 +65,7 @@ Example SoftwareSerial initialization code:
 #define rxPin 10
 #define txPin 11
 SoftwareSerial mySerial =  SoftwareSerial(rxPin, txPin);
-xArmServoController xarm = xArmServoController(mySerial);
+xArmServoController xarm = xArmServoController(xArmMode::xArm, mySerial);
 
 void setup() {
   // initialize serial port
