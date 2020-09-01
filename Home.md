@@ -4,9 +4,9 @@ Welcome to the xArmServoController wiki!
 
 Servo controller libraries for `Lewan-Soul`/`Lobot`/`Hiwonder` xArm and LeArm 6-DOF robotic arms.
 
-xArm | LeArm
----|---
-![xArm](https://i.imgur.com/ykl5PWF.png) | ![LeArm](https://i.imgur.com/TwVen6J.png)
+| xArm | LeArm
+|------|---
+| ![xArm](https://i.imgur.com/ykl5PWF.png) | ![LeArm](https://i.imgur.com/TwVen6J.png)
 
 ## Table of Contents
 
@@ -15,7 +15,7 @@ xArm | LeArm
 
 ## TTL Serial Control
 
-The control board mounted on the base of the xArm and LeArm have a 4-pin connector which provides a signal path and power to an external host controller.
+The control board mounted on the base of the xArm and LeArm has a 4-pin connector which provides a signal path and power to an external host controller.
 
 ![Serial TTL Connector](https://i.imgur.com/M6nA4N2.png)
 
@@ -28,3 +28,8 @@ The control board mounted on the base of the xArm and LeArm have a 4-pin connect
 
 ## USB Control
 
+The control board mounted on the base of the xArm and LeArm has a USB connector. The xArm has type mini-B and the LeArm has type micro-B. The arms are listed in Human Interface Devices in Windows Device Manager as "HID-compliant bar code badge reader".
+
+| VID  | PID
+|------|----
+| 0483 | 5750
