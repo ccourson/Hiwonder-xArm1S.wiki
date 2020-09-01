@@ -6,14 +6,15 @@ xArm and LeArm servo controller library for Arduino.
 
 * [Installation](#installation)
 * [Setup](#setup)
-* [xArmServo Structure](<#xarmservo-structure>)
-* [xArmServo Object Initialization](<#xarmServo-object-initialization>)
+* [xArmServo struct Object](<#xarmservo-struct-object>)
 * [Commands](#commands)
-	* [SetPosition](#setposition) [xArm/LeArm]
-	* [GetPosition](#getposition) [xArm/LeArm]
-	* [ServoOff](#servooff) [xArm]
-	* [GetBatteryVoltage](#getbatteryvoltage) [xArm/LeArm]
-* [License](#license)
+  * [SetPosition](#setposition) `xArm/LeArm`
+  * [GetPosition](#getposition) `xArm/LeArm`
+  * [ServoOff](#servooff) `xArm`
+  * [actionRun](#actionrun) `xArm/LeArm`
+  * [actionStop](actionstop) `xArm/LeArm`
+  * [actionSpeed](actionspeed) `xArm/LeArm`
+  * [GetBatteryVoltage](#getbatteryvoltage) `xArm/LeArm`
 
 ## Installation
 
@@ -72,7 +73,7 @@ void loop() {
 }
 ```
 ---
-### xArmServo Structure
+### xArmServo struct Object
 
 The xArmServoController library exposes global structure **xArmServo** that is used by some functions.
 
