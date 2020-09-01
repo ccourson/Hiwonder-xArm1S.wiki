@@ -22,10 +22,7 @@ xArm and LeArm servo controller library for Arduino.
 1. Copy the xArmServoController _src_ folder from the project into your Arduino project or the _Arduino libraries_ folder. For Windows, this is usually located at `C:\Users\{your-username}\Documents\Arduino\libraries`.
 1. Open an Arduino example sketch with [Arduino IDE](https://www.arduino.cc/).
 
----
 ## Setup
-
-### Initialization
 
 ```cpp
 xArmServoController(xArmMode mode, Stream &serial_port);
@@ -34,11 +31,12 @@ xArmServoController(xArmMode mode, Stream &serial_port);
 The _xArmServoController object_ requires two parameters. The first parameter, `mode` defines the type of arm the object instance will interface with. For xArm use `xArmMode::xArm`. For LeArm use `xArmMode::LeArm`. The second parameter is the `serial_port` definition and may be HardwareSerial or SoftwareSerial. The baud rate must be set to 9600.
 
 
-For hardware serial definitions, refer to [Arduino Serial Communication](https://www.arduino.cc/reference/en/language/functions/communication/serial/).
+For HardwareSerial definitions, refer to [Arduino Serial Communication](https://www.arduino.cc/reference/en/language/functions/communication/serial/).
 
-For software serial configuration, refer to [Arduino SoftwareSerial Library](https://www.arduino.cc/en/Reference/SoftwareSerial).
+For SoftwareSerial configuration, refer to [Arduino SoftwareSerial Library](https://www.arduino.cc/en/Reference/SoftwareSerial).
 
-Example HardwareSerial initialization code:
+### Example HardwareSerial initialization code
+
 ```cpp
 #include <xArmServoController.h>
 
@@ -56,7 +54,7 @@ void loop() {
 }
 ```
 
-Example SoftwareSerial initialization code:
+### Example SoftwareSerial initialization code
 ```cpp
 #include <SoftwareSerial.h>
 #include <xArmServoController.h>
@@ -77,8 +75,8 @@ void loop() {
   // Your code here.
 }
 ```
----
-### xArmServo struct Object
+
+## xArmServo struct Object
 
 The xArmServoController library exposes global structure **xArmServo** that is used by some functions.
 
@@ -90,15 +88,14 @@ struct xArmServo {
 };
 ```
 
----
 ### xArmServo Object Initialization
 
-Example 1:
-```arduino
+Example 1 - Set by properties:
+```cpp
 #include <xArmServoController.h>
 
 // define servo controller
-xArmServoController xarm = xArmServoController(Serial1);
+xArmServoController xarm = xArmServoController(xArmMode::xArm, Serial1);
 // define xArmServo object
 xArmServo servo;
 
@@ -107,8 +104,8 @@ void setup() {
   Serial1.begin(9600);
 
   // initialize xArmServo object
-  servo.servo_id = 1;
-  servo.position = 500;
+  servo.servo_id = 1;    // Set by property
+  servo.position = 500;  // Set by property
 }
 
 void loop() {
@@ -119,12 +116,12 @@ void loop() {
   while (true) {}
 }
 ```
-Example 2:
-```arduino
+Example 2 - Set by array initializer:
+```cpp
 #include "xArmServoController.h"
 
 // define servo controller
-xArmServoController xarm = xArmServoController(Serial1);
+xArmServoController xarm = xArmServoController(xArmMode::xArm, Serial1);
 // define xArmServo object
 xArmServo servo;
 
@@ -133,7 +130,7 @@ void setup() {
   Serial1.begin(9600);
 
   // initialize xArmServo object
-  servo = {1, 500};
+  servo = {1, 500};  // Set by array initializer
 }
 
 void loop() {
@@ -145,14 +142,12 @@ void loop() {
 }
 ```
 
----
 ## Commands
 
 <h3 id="setposition">SetPosition [xArm/LeArm]</h3>
 
 Sets the position(s) of the specified servo(s). Optionally returns after duration has elapsed.
 
-___
 ```cpp
 void setPosition(uint8_t servo_id, uint16_t position, uint16_t duration = 1000, bool wait = false);
 ```
@@ -174,7 +169,6 @@ Examples:
 
 * [Example1.ino](Example1/Example1.ino)
 
----
 ```cpp
 void setPosition(xArmServo servo, uint16_t duration = 1000, bool wait = false);
 ```
@@ -195,7 +189,6 @@ Examples:
 
 * [Example2.ino](Example2/Example2.ino)
 
----
 ```cpp
 void setPosition(xArmServo servos[], size_t count, uint16_t duration = 1000, bool wait = false);
 ```
@@ -217,7 +210,6 @@ Examples:
 
 * [Example3.ino](Example3/Example3.ino)
 
----
 <h3 id=getposition>GetPosition [xArm/LeArm]</h3>
 
 Gets the position(s) of the specified servo(s).
@@ -241,7 +233,6 @@ Examples:
 
 * [Example4.ino](Example4/Example4.ino)
 
----
 ```cpp
 uint16_t getPosition(xArmServo &servo);
 ```
@@ -262,7 +253,6 @@ Examples:
 
 * [Example5.ino](Example5/Example5.ino)
 
----
 ```cpp
 bool getPosition(xArmServo servos[], size_t count);
 ```
@@ -283,7 +273,6 @@ Examples:
 
 * [Example6.ino](Example6/Example6.ino)
 
----
 <h3 id="servooff">ServoOff [xArm]</h3>
 
 Turns off motor of the specified servo(s).
@@ -306,7 +295,6 @@ Examples:
 
 * [Example7.ino](Example7/Example7.ino)
 
----
 ```cpp
 void servoOff(int num, int servo_id, ...);
 ```
@@ -326,7 +314,6 @@ Examples:
 
 * [Example8.ino](Example8/Example8.ino)
 
----
 ```cpp
 void servoOff(xArmServo servo);
 ```
@@ -345,7 +332,6 @@ Examples:
 
 * [Example9.ino](Example9/Example9.ino)
 
----
 ```cpp
 void servoOff(xArmServo servos[], size_t count);
 ```
@@ -365,7 +351,6 @@ Examples:
 
 * [Example10.ino](Example10/Example10.ino)
 
----
 ```cpp
 void servoOff();
 ```
@@ -384,7 +369,6 @@ Examples:
 
 * [Example11.ino](Example11/Example11.ino)
 
----
 <h3 id="getbatteryvoltage">GetBatteryVoltage [xArm/LeArm]</h3>
 
 Gets the battery or power supply voltage.
