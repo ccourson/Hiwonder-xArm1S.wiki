@@ -1,1 +1,1 @@
-https://www.chrisbot.com.
+https://www.chrisbot.com
