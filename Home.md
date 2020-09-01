@@ -1,2 +1,25 @@
 Welcome to the xArmServoController wiki!
 
+# xArmServoController
+
+Servo controller libraries for `Lewan-Soul`/`Lobot`/`Hiwonder` xArm and LeArm 6-DOF robotic arms.
+
+![xArm](https://i.imgur.com/ykl5PWF.png) | ![LeArm](https://i.imgur.com/TwVen6J.png)
+---|---
+
+## Table of Contents
+
+*  [TTL Serial Control](#ttlserialcontrol)
+
+## TTL Serial Control
+
+The control board mounted on the base of the xArm and LeArm have a 4-pin connector which provides a signal path and power to an external host controller.
+
+![Serial TTL Connector](https://i.imgur.com/M6nA4N2.png)
+
+| Pin | Description
+|-----|------------
+| GND | Power and signal ground.
+| TX  | Transmit serial TTL signal from arm to host controller. Mark = 5VDC, Space = 0VDC.
+| RX  | Receive serial TTL signal from host controller to arm. Mark = 5VDC, Space = 0VDC.
+| 5V  | 5 Volts DC power to power an eternal host controller. Current rating is not yet known. In most circumstances this is left unconnected.<br>*Warning: Do not connect to an external power source. Doing so will cause the arm to beep loudly and may damage the control board.*
