@@ -2,7 +2,7 @@ Welcome to the xArmServoController wiki!
 
 # xArmServoController
 
-Servo controller libraries for `Lewan-Soul`/`Lobot`/`Hiwonder` xArm and LeArm 6-DOF robotic arms.
+Servo controller libraries for `Lewan-Soul`, `Lobot` and `Hiwonder` xArm and LeArm 6-DOF robotic arms.
 
 | xArm | LeArm
 |------|---
