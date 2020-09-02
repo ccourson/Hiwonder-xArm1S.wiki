@@ -8,13 +8,13 @@ xArm and LeArm servo controller library for Arduino.
 * [Setup](#setup)
 * [xArmServo struct Object](<#xarmservo-struct-object>)
 * [Commands](#commands)
-  * [setPosition](#setposition) `xArm/LeArm`
-  * [getPosition](#getposition) `xArm/LeArm`
+  * [setPosition](#setposition) `xArm`/`LeArm`
+  * [getPosition](#getposition) `xArm`
   * [servoOff](#servooff) `xArm`
-  * [actionRun](#actionrun) `xArm/LeArm`
-  * [actionStop](actionstop) `xArm/LeArm`
-  * [actionSpeed](actionspeed) `xArm/LeArm`
-  * [getBatteryVoltage](#getbatteryvoltage) `xArm/LeArm`
+  * [actionRun](#actionrun) `xArm`/`LeArm`
+  * [actionStop](actionstop) `xArm`/`LeArm`
+  * [actionSpeed](actionspeed) `xArm`/`LeArm`
+  * [getBatteryVoltage](#getbatteryvoltage) `xArm`/`LeArm`
 
 ## Installation
 
@@ -118,7 +118,7 @@ void loop() {
 ```
 Example 2 - Set by array initializer:
 ```cpp
-#include "xArmServoController.h"
+#include <xArmServoController.h>
 
 // define servo controller
 xArmServoController xarm = xArmServoController(xArmMode::xArm, Serial1);
@@ -144,22 +144,25 @@ void loop() {
 
 ## Commands
 
-<h3 id="setposition">SetPosition [xArm/LeArm]</h3>
+### setPosition
+ `xArm`/`LeArm`
 
-Sets the position(s) of the specified servo(s). Optionally returns after duration has elapsed.
+Sets the position(s) of the specified servo(s). Optionally returns after duration has elapsed. There are three forms.
 
-```cpp
-void setPosition(uint8_t servo_id, uint16_t position, uint16_t duration = 1000, bool wait = false);
-```
+> ```cpp
+> void setPosition(int servo_id, unsigned position, unsigned duration = 1000, bool wait = false);
+> ```
 
-Set one servo's position by servo ID. Optionally specify duration and wait.
+Sets one servo's position. Optionally specify duration and wait.
 
 Parameters:
 
-* **servo_id**: The ID number (1 - 6) of the servo.
-* **position**: The position (0 - 1000) to set the servo to.
-* **duration**: (optional) The length of time in milliseconds (0 - 3000) to traverse the servo movement. By default, the duration is 1000 milliseconds.
-* **wait**: (optional) When true, the function will return after duration has elapsed. By default, the function will return immediately and servo movement will continue for the duration.
+* `servo_id`: The ID number (1 - 6) of the servo.
+* `position`: The position to set the servo to. The value will be clamped to the expected range for each servo depending on mode.
+  * xArm mode: 0 to 1000 for all servos.
+  * LeArm mode: 1500 to 2500 for servo 1; 500 to 2500 for servos 2 through 6.
+* `duration`: (optional) The length of time in milliseconds to traverse the servo movement. By default, the duration is 1000 milliseconds.
+* `wait`: (optional) When true, the function will return after duration has elapsed. By default, the function will return immediately and servo movement will continue for the duration.
 
 Returns:
 
@@ -167,10 +170,13 @@ Returns:
 
 Examples:
 
-* [Example1.ino](Example1/Example1.ino)
 
 ```cpp
-void setPosition(xArmServo servo, uint16_t duration = 1000, bool wait = false);
+#include <xArmServoController.h>
+```
+
+```cpp
+void setPosition(xArmServo servo, uint16_t duration = 1000, boolean wait = false);
 ```
 
 Set one servo's position by xArmServo object. Optionally specify duration and wait.
@@ -190,7 +196,7 @@ Examples:
 * [Example2.ino](Example2/Example2.ino)
 
 ```cpp
-void setPosition(xArmServo servos[], size_t count, uint16_t duration = 1000, bool wait = false);
+void setPosition(xArmServo servos[], uint8_t count, uint16_t duration = 1000, boolean wait = false);
 ```
 
 Set one or more servos' positions by and array of xArmServo object. Optionally specify duration and wait.
@@ -210,7 +216,7 @@ Examples:
 
 * [Example3.ino](Example3/Example3.ino)
 
-<h3 id=getposition>GetPosition [xArm/LeArm]</h3>
+<h3 id=getposition>GetPosition `xArm`</h3>
 
 Gets the position(s) of the specified servo(s).
 
@@ -254,7 +260,7 @@ Examples:
 * [Example5.ino](Example5/Example5.ino)
 
 ```cpp
-bool getPosition(xArmServo servos[], size_t count);
+boolean getPosition(xArmServo servos[], uint8_t count);
 ```
 
 Gets the position of one or more servos specified by an array of xArmServo servo object. Success is returned by returned the funtion. Positions of each servo is stored in each servo object in the array.
@@ -296,7 +302,7 @@ Examples:
 * [Example7.ino](Example7/Example7.ino)
 
 ```cpp
-void servoOff(int num, int servo_id, ...);
+void servoOff(uint8_t num, uint8_t servo_id, ...);
 ```
 
 Turns off motor of one or more servos specified by servo_ids.
@@ -333,7 +339,7 @@ Examples:
 * [Example9.ino](Example9/Example9.ino)
 
 ```cpp
-void servoOff(xArmServo servos[], size_t count);
+void servoOff(xArmServo servos[], uint8_t count);
 ```
 
 Turns off motor of one or more servos specified by an array of xArmServo object.
@@ -368,6 +374,29 @@ Returns:
 Examples:
 
 * [Example11.ino](Example11/Example11.ino)
+
+
+### actionRun
+
+```cpp
+void actionRun(uint8_t group, uint16_t times);
+```
+
+### actionStop
+
+```cpp
+void actionStop();
+```
+
+### actionSpeed
+
+```cpp
+void actionSpeed(uint8_t group, uint16_t percentage);
+```
+
+
+
+
 
 <h3 id="getbatteryvoltage">GetBatteryVoltage [xArm/LeArm]</h3>
 
