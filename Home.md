@@ -8,11 +8,6 @@ Servo controller libraries for `Lewan-Soul`, `Lobot` and `Hiwonder` xArm and LeA
 |------|---
 | ![xArm](https://i.imgur.com/ykl5PWF.png) | ![LeArm](https://i.imgur.com/TwVen6J.png)
 
-## Table of Contents
-
-* [TTL Serial Control](#ttl-serial-control)
-* [USB Control](#usb-control)
-
 ## TTL Serial Control
 
 The control board mounted on the base of the xArm and LeArm has a 4-pin connector which provides a signal path and power to an external host controller.
@@ -21,15 +16,19 @@ The control board mounted on the base of the xArm and LeArm has a 4-pin connecto
 
 | Pin | Description
 |-----|------------
-| GND | Power and signal ground.
-| TX  | Transmit serial TTL signal from arm to host controller. Mark = 5VDC, Space = 0VDC.
-| RX  | Receive serial TTL signal from host controller to arm. Mark = 5VDC, Space = 0VDC.
-| 5V  | 5 Volts DC power to power an eternal host controller. Current rating is not yet known. In most circumstances this is left unconnected.<br>*Warning: Do not connect to an external power source. Doing so will cause the arm to beep loudly and may damage the control board.*
+| **GND** | Power and signal ground.
+| **TX**  | Transmit serial TTL signal from arm to host controller. Mark = 5VDC, Space = 0VDC.
+| **RX**  | Receive serial TTL signal from host controller to arm. Mark = 5VDC, Space = 0VDC.
+| **5V**  | 5 Volts DC power to power an eternal host controller. Current rating is not yet known. In most circumstances this is left unconnected.
+
+> Warning: Do not connect 5V pin to an external power source. Doing so will cause the arm to beep loudly and may damage the control board. The 5V pin is for powering an external host controller.
 
 ## USB Control
 
-The control board mounted on the base of the xArm and LeArm has a USB connector. The xArm has type mini-B and the LeArm has type micro-B. The arms are listed in Human Interface Devices in Windows Device Manager as "HID-compliant bar code badge reader".
+The control board mounted on the base of the xArm and LeArm has a USB connector. The xArm has type mini-B and the LeArm has type micro-B. The arms are listed as Human Interface Devices in Windows Device Manager as "HID-compliant bar code badge reader".
 
 | VID  | PID
 |------|----
 | 0483 | 5750
+
+> Warning: The xArm and LeArm Windows apps will recognize either arm. The position values for each arm are very different and using the wrong app may cause damage to the arm.
