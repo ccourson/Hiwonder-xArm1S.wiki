@@ -1,6 +1,6 @@
 Supported by `xArm`/`LeArm`
 
-Stops all actions of running action group at the conpletion of the current action.
+Stops all actions of the running action group at the conpletion of the current action.
 
 ```cpp
 void actionStop();
