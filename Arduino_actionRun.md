@@ -1,6 +1,6 @@
 Supported by `xArm`/`LeArm`
 
-Runs an action group.
+Runs an action group a number of times.
 
 ```cpp
 void actionRun(int group, unsigned times);
