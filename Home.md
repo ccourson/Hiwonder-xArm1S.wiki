@@ -31,4 +31,4 @@ The control board mounted on the base of the xArm and LeArm has a USB connector.
 |------|----
 | 0483 | 5750
 
-> Warning: The xArm and LeArm Windows apps will recognize either arm. The position values for each arm are very different and using the wrong app may cause damage to the arm.
+> Warning: The xArm and LeArm Windows apps will recognize either arm. The position ranges for each arm are very different and using the wrong app may cause damage to the arm.
