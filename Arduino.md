@@ -12,11 +12,11 @@ xArm and LeArm servo controller library for Arduino.
 xArmServoController(xArmMode mode, Stream &serial_port);
 ```
 
-The _xArmServoController_ object requires two parameters. The first parameter, `mode` defines the type of arm the object instance will interface with. For xArm use `xArm`. For LeArm use `LeArm`. The second parameter is the `serial_port` definition and may be HardwareSerial or SoftwareSerial. The baud rate must be set to 9600.
+The _xArmServoController_ class requires two parameters. The first parameter, `mode` defines the type of arm (`xArm` or `LeArm`) the class instance will interface with. The second parameter is the `serial_port` definition and may be *HardwareSerial* or *SoftwareSerial*. The baud rate must be set to 9600.
 
-For HardwareSerial definitions, refer to [Arduino Serial Communication](https://www.arduino.cc/reference/en/language/functions/communication/serial/).
+For HardwareSerial Arduino API, refer to [Arduino Serial Communication](https://www.arduino.cc/reference/en/language/functions/communication/serial/).
 
-For SoftwareSerial configuration, refer to [Arduino SoftwareSerial Library](https://www.arduino.cc/en/Reference/SoftwareSerial).
+For SoftwareSerial Arduino API, refer to [Arduino SoftwareSerial Library](https://www.arduino.cc/en/Reference/SoftwareSerial).
 
 ### Example HardwareSerial initialization code
 
