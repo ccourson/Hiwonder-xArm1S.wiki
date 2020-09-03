@@ -5,6 +5,6 @@
     * [getPosition](https://github.com/ccourson/xArmServoController/wiki/Arduino_getPosition)
     * [servoOff](https://github.com/ccourson/xArmServoController/wiki/Arduino_servoOff)
     * [actionRun](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionRun)
-    * [actionStop](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionStop)
     * [actionSpeed](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionSpeed)
+    * [actionStop](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionStop)
     * [getBatteryVoltage](https://github.com/ccourson/xArmServoController/wiki/Arduino_getBatteryVoltage)
