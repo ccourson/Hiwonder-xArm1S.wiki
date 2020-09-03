@@ -6,7 +6,7 @@ xArm and LeArm servo controller library for Arduino.
 1. Copy the xArmServoController _src_ folder from the project into your Arduino project or the _Arduino libraries_ folder. For Windows, this is usually located at `C:\Users\{your-username}\Documents\Arduino\libraries`.
 1. Open an Arduino example sketch with [Arduino IDE](https://www.arduino.cc/).
 
-## Setup
+## xArmServoController class
 
 ```cpp
 xArmServoController(xArmMode mode, Stream &serial_port);
@@ -18,7 +18,8 @@ For HardwareSerial Arduino API, refer to [Arduino Serial Communication](https://
 
 For SoftwareSerial Arduino API, refer to [Arduino SoftwareSerial Library](https://www.arduino.cc/en/Reference/SoftwareSerial).
 
-### Example HardwareSerial initialization code
+## xArmServoController initialization
+### HardwareSerial initialization example
 
 ```cpp
 #include <xArmServoController.h>
@@ -37,7 +38,7 @@ void loop() {
 }
 ```
 
-### Example SoftwareSerial initialization code
+### SoftwareSerial initialization example
 ```cpp
 #include <SoftwareSerial.h>
 #include <xArmServoController.h>
@@ -59,11 +60,8 @@ void loop() {
 }
 ```
 
-## xArmServo struct Object
+## xArmServo struct
 
-The xArmServoController library exposes global structure **xArmServo** that is used by some functions.
-
-xArmServo Object:
 ```cpp
 struct xArmServo {
 	uint8_t id;
@@ -71,9 +69,9 @@ struct xArmServo {
 };
 ```
 
-### xArmServo Object Initialization
+## xArmServo Object Initialization
 
-Example 1 - Set by properties:
+### Set by properties example
 ```cpp
 #include <xArmServoController.h>
 
@@ -100,7 +98,7 @@ void loop() {
 }
 ```
 
-Example 2 - Set by array initializer:
+### Set by array example
 ```cpp
 #include <xArmServoController.h>
 
@@ -126,7 +124,7 @@ void loop() {
 }
 ```
 
-Example 3 - An array of servos set by array initializer:
+### An array of servos set by array initializer example
 ```cpp
 #include <xArmServoController.h>
 
