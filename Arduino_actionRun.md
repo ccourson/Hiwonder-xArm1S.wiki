@@ -1,14 +1,15 @@
 Supported by `xArm`/`LeArm`
 
-```cpp
-void actionRun(int group);
-```
-
 Runs an action group.
+
+```cpp
+void actionRun(int group, unsigned times);
+```
 
 Parameters:
 
 * `group`: The action group number.
+* `times`: The number of times to run the action. When '0', will repeat continuously.
 
 Returns:
 
