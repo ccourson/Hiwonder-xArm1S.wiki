@@ -2,9 +2,7 @@ xArm and LeArm servo controller library for Arduino.
 
 ## Installation
 
-1. Download or clone the [xArmServoController project on GitHub](https://github.com/ccourson/xArmServoController).
-1. Copy the xArmServoController _src_ folder from the project into your Arduino project or the _Arduino libraries_ folder. For Windows, this is usually located at `C:\Users\{your-username}\Documents\Arduino\libraries`.
-1. Open an Arduino example sketch with [Arduino IDE](https://www.arduino.cc/).
+View releases for zip that can be installed through the Arduino IDE.
 
 ## xArmServoController class
 
