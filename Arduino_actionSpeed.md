@@ -1,10 +1,10 @@
 Supported by `xArm`/`LeArm`
 
+Sets the speed of all actions for the given action group. If the group is currently running, sets the speed of all actions of that group after the currently running action has completed.
+
 ```cpp
 void actionSpeed(int group, unsigned percent);
 ```
-
-Sets the speed of all actions for the given action group. If the group is currently running, sets the speed of all actions of that group after the currently running action has completed.
 
 Parameters:
 
