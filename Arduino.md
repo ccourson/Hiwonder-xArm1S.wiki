@@ -1,5 +1,7 @@
 xArm and LeArm servo controller library for Arduino.
 
+Version 1.1
+
 ## Installation
 
 View releases for zip that can be installed through the Arduino IDE.
@@ -163,7 +165,10 @@ void loop() {
 | [actionRun](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionRun)                 | :heavy_check_mark: | :heavy_check_mark:
 | [actionStop](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionStop)               | :heavy_check_mark: | :heavy_check_mark:
 | [actionSpeed](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionSpeed)             | :heavy_check_mark: | :heavy_check_mark:
+| [actionIsRunning](https://github.com/ccourson/xArmServoController/wiki/Arduino_actionIsRunning)             | :heavy_check_mark: |
+| [serialEvent](https://github.com/ccourson/xArmServoController/wiki/Arduino_serialEvent)             | :heavy_check_mark: |
 | [getBatteryVoltage](https://github.com/ccourson/xArmServoController/wiki/Arduino_getBatteryVoltage) | :heavy_check_mark: | :heavy_check_mark:
+| [beep](https://github.com/ccourson/xArmServoController/wiki/Arduino_beep)             | :heavy_check_mark: | :heavy_check_mark:
 
 ## License
 
